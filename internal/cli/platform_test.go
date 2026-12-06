@@ -53,9 +53,30 @@ func platformRunner() *exec.Fake {
 
 func kubeFactory(string) (platform.KubeAPI, error) { return fakeKube{}, nil }
 
+// servedModelsClient answers the inference endpoint's /models with the local profile's models.
+func servedModelsClient(t *testing.T) *http.Client {
+	t.Helper()
+	ids, err := servedModels("local")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var items []string
+	for _, id := range ids {
+		items = append(items, `{"id":"`+id+`"}`)
+	}
+	body := `{"data":[` + strings.Join(items, ",") + `]}`
+	return &http.Client{Transport: roundTrip(func(req *http.Request) (*http.Response, error) {
+		return &http.Response{StatusCode: http.StatusOK, Body: io.NopCloser(strings.NewReader(body)), Request: req}, nil
+	})}
+}
+
+type roundTrip func(*http.Request) (*http.Response, error)
+
+func (f roundTrip) RoundTrip(req *http.Request) (*http.Response, error) { return f(req) }
+
 func TestUpAndDownLocal(t *testing.T) {
 	setProfiles(t)
-	r := runCLI(t, &App{Runner: platformRunner(), Kube: kubeFactory}, "up", "--profile", "local", "-o", "json")
+	r := runCLI(t, &App{Runner: platformRunner(), Kube: kubeFactory, HTTPClient: servedModelsClient(t)}, "up", "--profile", "local", "-o", "json")
 	if r.code != 0 {
 		t.Fatalf("up exit %d: %s", r.code, r.stderr)
 	}

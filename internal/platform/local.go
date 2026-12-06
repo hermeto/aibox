@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net/http"
 	"os"
 	"path/filepath"
 	"strings"
@@ -82,6 +83,11 @@ type Local struct {
 	PollInterval time.Duration
 	// StateDir keeps the CLI's gateway key (default <Root>/.aibox/<profile>).
 	StateDir string
+	// InferenceURL is the OpenAI-compatible base probed after bring-up (default: the
+	// inference endpoint in LocalEndpoints).
+	InferenceURL string
+	// HTTPClient probes the inference endpoint (default: 10s timeout per request).
+	HTTPClient *http.Client
 }
 
 // StateDirectory returns where the profile's local state (the gateway key) lives.
@@ -98,6 +104,9 @@ type UpOptions struct {
 	Revision     string
 	FromWorktree bool
 	Timeout      time.Duration
+	// ExpectModels must be listed by the inference endpoint before Up returns (git mode);
+	// empty means at least one model.
+	ExpectModels []string
 }
 
 // UpResult is printed after a successful bring-up.
@@ -217,6 +226,9 @@ func (l *Local) Up(ctx context.Context, opts UpOptions) (*UpResult, error) {
 		return res, nil
 	}
 	if err := g.bootstrap(wctx, k, *res.Source, comps); err != nil {
+		return nil, err
+	}
+	if err := l.waitInference(wctx, g.APIKey, opts.ExpectModels); err != nil {
 		return nil, err
 	}
 	return res, nil

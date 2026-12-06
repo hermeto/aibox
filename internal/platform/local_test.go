@@ -84,6 +84,7 @@ func newLocal(t *testing.T, r exec.Runner, k *fakeKube) (*Local, *bytes.Buffer) 
 	return &Local{
 		Profile: localProfile(t), Runner: r, Root: repoRoot(t), Log: &log, PollInterval: time.Millisecond,
 		Kube: func(string) (KubeAPI, error) { return k, nil }, StateDir: t.TempDir(),
+		HTTPClient: modelsClient(&fakeModels{}),
 	}, &log
 }
 
