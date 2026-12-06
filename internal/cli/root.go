@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"net/http"
 	"os"
 	"runtime"
 	"time"
@@ -54,6 +55,8 @@ type App struct {
 	Jobs func(kubeconfig, kubeContext string) (models.JobAPI, error)
 	// PollInterval overrides wait loops (tests).
 	PollInterval time.Duration
+	// HTTPClient probes the local inference endpoint after up (nil means a 10s-timeout client).
+	HTTPClient *http.Client
 
 	Opts   Options
 	Format output.Format

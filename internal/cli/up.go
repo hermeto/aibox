@@ -23,13 +23,14 @@ func (a *App) localPlatform(p *profile.Profile) (*platform.Local, error) {
 		stateDir = filepath.Join(d, p.Metadata.Name)
 	}
 	return &platform.Local{
-		Profile:  p,
-		Runner:   a.runner(),
-		Root:     root,
-		Kube:     a.kube(),
-		Log:      a.Err,
-		DryRun:   a.Opts.DryRun,
-		StateDir: stateDir,
+		Profile:    p,
+		Runner:     a.runner(),
+		Root:       root,
+		Kube:       a.kube(),
+		Log:        a.Err,
+		DryRun:     a.Opts.DryRun,
+		StateDir:   stateDir,
+		HTTPClient: a.HTTPClient,
 	}, nil
 }
 
@@ -59,6 +60,8 @@ func newUpCmd(app *App) *cobra.Command {
 		Short: "Bring up the platform for a profile (cluster, GitOps, workloads)",
 		Long: `up creates (or reuses) the cluster for the profile, installs Argo CD, applies the
 app-of-apps for the profile and waits until every Application is Synced and Healthy.
+For the local profile it then waits until the inference endpoint lists the profile's
+models, so a request sent right after up returns is served.
 
 By default Argo CD tracks the current branch of the origin remote; use --repo-url and
 --revision to choose another source, or --from-worktree to apply manifests from the working
@@ -112,6 +115,11 @@ tree (unpushed changes, private forks).`,
 			l, err := app.localPlatform(p)
 			if err != nil {
 				return err
+			}
+			if !opts.FromWorktree && !app.Opts.DryRun {
+				if opts.ExpectModels, err = servedModels(p.Metadata.Name); err != nil {
+					return err
+				}
 			}
 			res, err := l.Up(cmd.Context(), opts)
 			if err != nil {
