@@ -69,7 +69,9 @@ specification is [`docs/product/spec.md`](docs/product/spec.md).
 - **DCO sign-off is required** on every commit: use `git commit -s`. The sign-off certifies
   the [Developer Certificate of Origin](https://developercertificate.org/). The CI `dco` job
   requires a `Signed-off-by:` trailer matching the commit author's email. To fix a branch:
-  `git rebase --signoff <base> && git push --force-with-lease`.
+  `git rebase --signoff <base> && git push --force-with-lease`. Commits authored by
+  Dependabot and `github-actions[bot]` (release-please) are exempt; the list lives in
+  `hack/ci/dco-check.sh`. Human commits pushed to a bot branch still need a sign-off.
 - Do not edit `CHANGELOG.md`; release-please generates it from commit messages.
 
 ## Quality gates
