@@ -6,6 +6,13 @@ updates:
     schedule: { interval: weekly, day: monday }
     groups:
       go: { patterns: ["*"] }
+    ignore:
+      # kustomize 0.21.3 requires a k8s.io/kube-openapi built on
+      # sigs.k8s.io/structured-merge-diff/v7, while k8s.io/apimachinery 0.37.x
+      # still builds on v6, so the module fails to compile (see #19).
+      # Remove this hold when k8s.io/* moves to structured-merge-diff/v7.
+      - dependency-name: "sigs.k8s.io/kustomize/*"
+        versions: [">= 0.21.3"]
     commit-message: { prefix: "build(deps)" }
     labels: [dependencies]
 
