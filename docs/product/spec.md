@@ -233,7 +233,7 @@ aibox/
 │   ├── runbooks/
 │   ├── product/spec.md
 │   └── agent/                # PLAYBOOK.md, PROGRESS.md
-├── specs/                    # Spec Kit feature specs (NNN-short-name/)
+├── specs/                    # Spec Kit feature specs (NNN-short-name/), local, git-ignored
 └── .github/
 ```
 

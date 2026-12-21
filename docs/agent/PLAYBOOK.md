@@ -284,7 +284,7 @@ main ← 001-repo-foundation ← 002-cli-skeleton ← 003-local-platform ← …
 
 - **Title:** Conventional Commit form, e.g. `feat(gateway): OpenAI-compatible gateway with API keys and rate limits (#009)`.
 - **Body** (from `.github/PULL_REQUEST_TEMPLATE.md`, created in 001):
-  - Summary (2–4 lines) and link to `specs/NNN-*/spec.md`
+  - Summary (2–4 lines) of the spec; `specs/` is git-ignored, so summarize instead of linking
   - Stack: "Based on #(PR of N-1); merge after it"
   - Requirements covered (FR/NFR IDs from Appendix A)
   - Decisions for the reviewer (every agent decision, with rationale)
@@ -1553,7 +1553,7 @@ aibox/
 │   ├── runbooks/
 │   ├── product/spec.md
 │   └── agent/                # PLAYBOOK.md, PROGRESS.md
-├── specs/                    # Spec Kit feature specs (NNN-short-name/)
+├── specs/                    # Spec Kit feature specs (NNN-short-name/), local, git-ignored
 └── .github/
 ```
 

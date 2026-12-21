@@ -48,5 +48,5 @@ four release targets and runs `aibox doctor --profile local`.
 
 ## Links
 
-- [specs/002-cli-skeleton/research.md](../../specs/002-cli-skeleton/research.md)
+- [specs/002-cli-skeleton/research.md](https://github.com/hermeto/aibox/blob/3d49b9e600c9de3b5098a3ae2127d564930a9cc1/specs/002-cli-skeleton/research.md)
 - Cobra: <https://cobra.dev/>

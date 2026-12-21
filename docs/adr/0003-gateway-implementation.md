@@ -47,5 +47,6 @@ service for keys and custom filters for token limits.
 
 ## Links
 
-- Spec: `specs/009-gateway-api/spec.md` (Clarifications) and `research.md`.
+- Spec: [specs/009-gateway-api/spec.md](https://github.com/hermeto/aibox/blob/3d49b9e600c9de3b5098a3ae2127d564930a9cc1/specs/009-gateway-api/spec.md) (Clarifications) and
+  [research.md](https://github.com/hermeto/aibox/blob/3d49b9e600c9de3b5098a3ae2127d564930a9cc1/specs/009-gateway-api/research.md).
 - Product spec: FR-GW-1, FR-GW-3, FR-GW-5, FR-GW-6.

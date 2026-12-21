@@ -1,6 +1,7 @@
 # Samples of the sglang v0.5.23 metric families AIBox depends on, in the Prometheus
 # text format the runtime's Python client writes (counters keep the _total suffix). Written from
-# the metric definitions in the pinned sources; see specs/008-inference-runtime/research.md.
+# the metric definitions in the pinned sources; see
+# https://github.com/hermeto/aibox/blob/3d49b9e600c9de3b5098a3ae2127d564930a9cc1/specs/008-inference-runtime/research.md
 # HELP sglang:num_queue_reqs Requests queued and not yet scheduled.
 # TYPE sglang:num_queue_reqs gauge
 sglang:num_queue_reqs{model_name="qwen3-8b",tp_rank="0"} 0.0

@@ -14,6 +14,9 @@
 
 ## Open PRs
 
+- `chore/untrack-specs` → `main`: stops tracking `specs/` (git-ignored, local working files
+  from now on), amends the constitution to 1.1.0 and repoints references to the last commit
+  that has the specs (`3d49b9e`). Needs the `constitution` label.
 - `fix/dependabot-hold-kustomize` → `main`: Dependabot ignores `sigs.k8s.io/kustomize/*`
   `>= 0.21.3`. kustomize 0.21.3 pulls a `k8s.io/kube-openapi` built on
   `structured-merge-diff/v7`, which `k8s.io/apimachinery` 0.37.x (v6) cannot compile against.
@@ -51,7 +54,7 @@ The run executes on the maintainer's Mac. Docker must be running for `e2e-local`
 
 1. **Feature 010 metrics path.** Prometheus scrapes metrics directly through
    ServiceMonitors/PodMonitors; the OpenTelemetry Collector handles traces and logs only
-   (recorded in ADR-0011 and the spec clarifications).
+   (recorded in ADR-0011 and the 010 spec clarifications, kept in git history at `3d49b9e`).
 2. **Dashboard lint.** The upstream `grafana/dashboard-linter` cannot be installed with
    `go install` (its module has `replace` directives), so the dashboard model is linted by a
    Go test in `internal/observability/dashboards_test.go`; CI runs it through

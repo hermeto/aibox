@@ -62,5 +62,6 @@ records the provenance only.
 
 ## Links
 
-- Spec: `specs/008-inference-runtime/spec.md` (Clarifications), research notes with source paths.
+- Spec: [specs/008-inference-runtime/spec.md](https://github.com/hermeto/aibox/blob/3d49b9e600c9de3b5098a3ae2127d564930a9cc1/specs/008-inference-runtime/spec.md) (Clarifications),
+  [research notes](https://github.com/hermeto/aibox/blob/3d49b9e600c9de3b5098a3ae2127d564930a9cc1/specs/008-inference-runtime/research.md) with source paths.
 - Product spec: FR-GW-4, FR-RT-1…5.

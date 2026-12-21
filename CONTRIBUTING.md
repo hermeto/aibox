@@ -38,7 +38,7 @@ bring-up in the `e2e-local` job (`go test -tags e2e ./test/e2e/...`).
 
 Every feature follows Spec-Driven Development with [Spec Kit](https://github.com/github/spec-kit):
 
-1. `/speckit-specify` → `specs/NNN-short-name/spec.md`
+1. `/speckit-specify` → `specs/NNN-short-name/spec.md` (local only: `specs/` is git-ignored)
 2. `/speckit-clarify` → `## Clarifications` in the spec
 3. `/speckit-plan` → `plan.md`, `research.md`, `data-model.md`, `contracts/`, `quickstart.md`
 4. `/speckit-checklist` → `checklists/*.md`

@@ -7,7 +7,8 @@ import (
 	"strings"
 )
 
-// Exit codes (see specs/002-cli-skeleton/contracts/cli.md).
+// Exit codes, see
+// https://github.com/hermeto/aibox/blob/3d49b9e600c9de3b5098a3ae2127d564930a9cc1/specs/002-cli-skeleton/contracts/cli.md
 const (
 	ExitOK             = 0
 	ExitFailure        = 1

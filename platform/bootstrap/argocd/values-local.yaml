@@ -3,7 +3,8 @@
 global:
   image:
     # Index digest read from the first e2e-local run (quay.io is unreachable from the agent's
-    # build environment; see specs/003-local-platform/research.md R3).
+    # build environment; see R3 in
+    # https://github.com/hermeto/aibox/blob/3d49b9e600c9de3b5098a3ae2127d564930a9cc1/specs/003-local-platform/research.md).
     tag: v3.6.1@sha256:296e3d74f449b2ce45265613fcb68c18ed7366488360c8ea32f5f2a93d2e5c54
 dex:
   enabled: false
