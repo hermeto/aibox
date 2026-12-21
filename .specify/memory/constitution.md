@@ -107,11 +107,15 @@ Rationale: the repository is judged by how easy it is to contribute to.
 ## Development Workflow and Quality Gates
 
 - Every feature follows the Spec Kit loop: specify → clarify → plan → checklist → tasks →
-  analyze → implement → converge, with artifacts under `specs/NNN-short-name/`.
+  analyze → implement → converge. Its artifacts live under `specs/NNN-short-name/` as local
+  working files: `specs/` is listed in `.gitignore` and MUST NOT be committed. Anything that
+  must outlive the feature (decisions, contracts, pinned versions and their sources) goes to
+  an ADR in `docs/adr/`, the code, or the pull request description.
 - Every pull request passes the aggregated `ci-gate` status check (lint, tests, PR title,
   DCO, dependency review, and the end-to-end `local` profile job once it exists).
-- Decisions taken on the maintainer's behalf are recorded in the spec's `## Clarifications`,
-  in an ADR when architectural, and in the PR description under "Decisions for the reviewer".
+- Decisions taken on the maintainer's behalf are recorded in the local spec's
+  `## Clarifications`, in an ADR when architectural, and in the PR description under
+  "Decisions for the reviewer".
 - Linters, tests and CI checks MUST NOT be disabled to get green; fix the cause or open an
   issue labeled `needs-human`.
 
@@ -124,4 +128,4 @@ and a sync of dependent templates. Every plan's Constitution Check MUST pass or 
 deviation in the plan's Complexity Tracking table. Reviewers verify compliance on every pull
 request; runtime agent guidance lives in `CLAUDE.md`.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-05 | **Last Amended**: 2026-11-05
+**Version**: 1.1.0 | **Ratified**: 2026-11-05 | **Last Amended**: 2026-12-20

@@ -60,5 +60,5 @@ GPU pools in feature 006.
 
 ## Links
 
-- [specs/004-aws-infrastructure/research.md](../../specs/004-aws-infrastructure/research.md)
+- [specs/004-aws-infrastructure/research.md](https://github.com/hermeto/aibox/blob/3d49b9e600c9de3b5098a3ae2127d564930a9cc1/specs/004-aws-infrastructure/research.md)
 - <https://github.com/terraform-aws-modules/terraform-aws-eks/tree/v21.29.0>

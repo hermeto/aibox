@@ -52,5 +52,5 @@ same model and node type and updates this ADR to Accepted with the measured defa
 
 ## Links
 
-- Spec: `specs/007-model-catalog/spec.md` (FR-003, User Story 3)
+- Spec: [specs/007-model-catalog/spec.md](https://github.com/hermeto/aibox/blob/3d49b9e600c9de3b5098a3ae2127d564930a9cc1/specs/007-model-catalog/spec.md) (FR-003, User Story 3)
 - Product spec: §A.10 (ADR index), E7 (cold start)

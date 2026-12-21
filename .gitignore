@@ -70,3 +70,6 @@ hack/crds/
 
 # Kustomize helm chart cache (make tools pulls charts at render time)
 /platform/**/charts/
+
+# Spec Kit feature artifacts are local working files (constitution, Development Workflow)
+/specs/

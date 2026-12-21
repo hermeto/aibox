@@ -41,4 +41,4 @@ Chosen option: "<option>", because <justification tied to the drivers>.
 
 ## Links
 
-- <specs/NNN-*/research.md, upstream docs, report section>
+- <upstream docs, report section; `specs/` is not committed, so cite sources directly>

@@ -1,6 +1,6 @@
 ## Summary
 
-<!-- 2–4 lines: what and why. Link the spec: specs/NNN-*/spec.md -->
+<!-- 2–4 lines: what and why. Specs are local (specs/ is git-ignored): summarize, do not link. -->
 
 ## Stack
 

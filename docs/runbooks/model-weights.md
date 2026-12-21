@@ -2,7 +2,7 @@
 
 How AIBox declares models, mirrors their weights into the environment's object storage and
 what to do when a mirror fails. Design: [ADR-0007](../adr/0007-weight-loading-and-cold-start.md);
-spec: `specs/007-model-catalog/`.
+spec: [specs/007-model-catalog/](https://github.com/hermeto/aibox/tree/3d49b9e600c9de3b5098a3ae2127d564930a9cc1/specs/007-model-catalog).
 
 ## The catalog
 

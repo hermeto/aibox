@@ -1,6 +1,7 @@
 # Runtime metrics AIBox depends on (observability, autoscaling, routing and the report), as
 # canonical names mapped to each runtime's metric family. Names were checked in the sources of
-# the pinned versions (specs/008-inference-runtime/research.md); test/contract enforces them.
+# the pinned versions; test/contract enforces them. Sources:
+# https://github.com/hermeto/aibox/blob/3d49b9e600c9de3b5098a3ae2127d564930a9cc1/specs/008-inference-runtime/research.md
 # The local simulator exposes the vLLM names.
 apiVersion: aibox.dev/v1alpha1
 kind: RuntimeMetrics

@@ -68,5 +68,5 @@ every Application to be Synced/Healthy, and runs smoke checks.
 
 ## Links
 
-- [specs/003-local-platform/research.md](../../specs/003-local-platform/research.md)
+- [specs/003-local-platform/research.md](https://github.com/hermeto/aibox/blob/3d49b9e600c9de3b5098a3ae2127d564930a9cc1/specs/003-local-platform/research.md)
 - Argo CD cluster bootstrapping: <https://argo-cd.readthedocs.io/en/stable/operator-manual/cluster-bootstrapping/>

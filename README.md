@@ -15,7 +15,8 @@ OpenTelemetry, and runs locally on kind (no GPU) as well as on AWS EKS.
 - Product specification: [`docs/product/spec.md`](docs/product/spec.md)
 - Project constitution: [`.specify/memory/constitution.md`](.specify/memory/constitution.md)
 - Architecture decisions: [`docs/adr/`](docs/adr/README.md)
-- Feature specs (Spec Kit): [`specs/`](specs/)
+- Feature specs (Spec Kit): local working files under `specs/`, not committed; features 001–010
+  are kept in the [git history](https://github.com/hermeto/aibox/tree/3d49b9e600c9de3b5098a3ae2127d564930a9cc1/specs)
 
 ## 5-minute local quickstart
 

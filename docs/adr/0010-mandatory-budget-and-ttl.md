@@ -65,5 +65,5 @@ filter, 50/80/100% alerts, one-time schedule). Human verification: runbook
 
 ## Links
 
-- [specs/005-cost-guardrails/research.md](../../specs/005-cost-guardrails/research.md)
+- [specs/005-cost-guardrails/research.md](https://github.com/hermeto/aibox/blob/3d49b9e600c9de3b5098a3ae2127d564930a9cc1/specs/005-cost-guardrails/research.md)
 - EventBridge Scheduler one-time schedules: <https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html>
