@@ -38,7 +38,7 @@ module "network" {
 
 module "eks" {
   source  = "terraform-aws-modules/eks/aws"
-  version = "21.30.2"
+  version = "21.31.0"
 
   name               = var.cluster_name
   kubernetes_version = var.kubernetes_version
@@ -101,7 +101,7 @@ module "eks" {
 
 module "karpenter" {
   source  = "terraform-aws-modules/eks/aws//modules/karpenter"
-  version = "21.30.2"
+  version = "21.31.0"
 
   cluster_name                    = module.eks.cluster_name
   create_pod_identity_association = true
